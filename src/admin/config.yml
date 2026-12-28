@@ -185,6 +185,78 @@ collections:
       - { name: alta, label: "Fecha de alta", widget: datetime, required: true, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { name: estado, label: "Estado", widget: select, required: true, options: ["Disponible", "En curso"] }
 
+  - name: avisos
+    label: "Avisos"
+    label_singular: "aviso"
+    description: "Prácticas, proyectos integradores, becas, convocatorias, cursos, talleres y charlas. Son los mismos campos del generador de carteles."
+    folder: contenido/avisos
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: titulo
+    slug: "{{slug}}"
+    summary: "{{etiqueta}} · {{titulo}} · {{fecha}}"
+    fields:
+      - name: tipo
+        label: "Tipo de aviso"
+        widget: select
+        required: true
+        options:
+          - { label: "Práctica Supervisada", value: pps }
+          - { label: "Proyecto Integrador", value: pi }
+          - { label: "Beca", value: beca }
+          - { label: "Convocatoria", value: convocatoria }
+          - { label: "Curso", value: curso }
+          - { label: "Taller", value: taller }
+          - { label: "Charla", value: charla }
+          - { label: "Otro aviso", value: otro }
+      - { name: publico, label: "Para quién", widget: select, required: true, default: "estudiantes", options: ["estudiantes", "empresas", "estudiantes y empresas"], hint: "En cursos, talleres y charlas decide si sale en Estudiantes, en Empresas o en las dos." }
+      - { name: etiqueta, label: "Etiqueta", widget: string, required: true, hint: "Texto corto sobre el título: Práctica Supervisada, Curso…" }
+      - { name: titulo, label: "Título", widget: string, required: true }
+      - { name: bajada, label: "Bajada", widget: string, required: true }
+      - name: area
+        label: "Ícono del área"
+        widget: select
+        required: false
+        options:
+          - { label: "Robótica (brazo)", value: robot-industrial }
+          - { label: "Automatización (engranaje)", value: engranaje-automatizacion }
+          - { label: "Sensores", value: sensor }
+          - { label: "Señales biomédicas (ECG)", value: senal-biomedica-ecg }
+          - { label: "Biomédica (ADN)", value: adn }
+          - { label: "Sistemas integrados (red de nodos)", value: sistemas-integrados }
+          - { label: "Gemelos digitales", value: gemelo-digital }
+      - { name: fecha_rotulo, label: "Rótulo de la fecha", widget: string, required: true, hint: "Postulaciones hasta, Inscripción hasta, Cierre, Fecha…" }
+      - { name: fecha, label: "Fecha", widget: datetime, required: true, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, hint: "Pasada esta fecha el aviso sale de las listas; su página queda con la leyenda de cerrado." }
+      - name: clave
+        label: "Datos destacados"
+        widget: list
+        required: false
+        summary: "{{fields.rotulo}}: {{fields.valor}}"
+        hint: "Cursos, talleres y charlas: inicio, cursada, cupo."
+        fields:
+          - { name: rotulo, label: "Rótulo", widget: string, required: true }
+          - { name: valor, label: "Valor", widget: string, required: true }
+      - { name: temario_titulo, label: "Título del temario", widget: string, required: false }
+      - { name: temario, label: "Temario", widget: list, required: false, summary: "{{fields.valor}}", hint: "Cursos, talleres y charlas: un tema por renglón.", field: { name: valor, label: "Renglón", widget: string } }
+      - { name: tareas_titulo, label: "Título de las tareas", widget: string, required: false }
+      - { name: tareas, label: "Tareas", widget: list, required: false, summary: "{{fields.valor}}", hint: "Convocatorias: qué va a hacer quien se sume.", field: { name: valor, label: "Renglón", widget: string } }
+      - { name: perfil_titulo, label: "Título del perfil", widget: string, required: false }
+      - { name: perfil, label: "Perfil", widget: list, required: false, summary: "{{fields.valor}}", hint: "Convocatorias: qué buscamos.", field: { name: valor, label: "Renglón", widget: string } }
+      - name: datos
+        label: "Otros datos"
+        widget: list
+        required: false
+        summary: "{{fields.rotulo}}: {{fields.valor}}"
+        hint: "Director/a, carga horaria, modalidad, lugar…"
+        fields:
+          - { name: rotulo, label: "Rótulo", widget: string, required: true }
+          - { name: valor, label: "Valor", widget: string, required: true }
+      - { name: contacto, label: "Contacto", widget: string, required: false }
+      - { name: enlace, label: "Enlace del código QR del cartel", widget: string, required: false }
+      - { name: nota, label: "Nota al pie", widget: string, required: false }
+      - { name: body, label: "Descripción", widget: markdown, required: false }
+
   - name: convocatorias
     label: "Convocatorias"
     label_singular: "convocatoria"

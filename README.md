@@ -66,6 +66,7 @@ Cada carpeta de `contenido/` es una colección. Cada archivo `.md` es un element
 | `publicaciones/` | `titulo`, `autores` (lista de nombres), `anio`, `tipo`, `medio`, `doi`, `lineas`, `proyecto` | — |
 | `formados/` | `nombre`, `trabajo`, `nivel`, `anio`, `direccion` (persona), `hoy` | — |
 | `temas/` | `titulo`, `descripcion`, `tipo`, `dirige` (persona), `linea`, `alta` (fecha), `estado` | — |
+| `avisos/` | `tipo`, `publico`, `etiqueta`, `titulo`, `bajada`, `area` (ícono), `fecha_rotulo`, `fecha`, `clave` y `datos` (listas de `rotulo` y `valor`), `temario_titulo`, `temario`, `tareas_titulo`, `tareas`, `perfil_titulo`, `perfil`, `contacto`, `enlace`, `nota` | Descripción |
 | `convocatorias/` | `titulo`, `tipo`, `descripcion`, `cierre` (fecha), `consultas` (persona) | — |
 | `materias/` | `nombre`, `carrera`, `tipo`, `periodo`, `responsable` (persona) | — |
 | `servicios/` | `nombre`, `descripcion`, `linea` | — |
@@ -83,6 +84,8 @@ Valores con opciones fijas:
 - `publicaciones.tipo`: `Artículo en revista`, `Trabajo en congreso`, `Capítulo de libro`, `Informe técnico`, `Libro`, `Tesis`.
 - `temas.tipo`: `Proyecto Integrador`, `Práctica Supervisada`, `Maestría`, `Doctorado`.
 - `lineas.icono`: `robot-industrial`, `engranaje-automatizacion`, `sensor`, `senal-biomedica-ecg`, `adn`, `sistemas-integrados`, `gemelo-digital`.
+- `avisos.tipo`: `pps`, `pi`, `beca`, `convocatoria` (van a Convocatorias) y `curso`, `taller`, `charla`, `otro` (van a Cursos y charlas).
+- `avisos.publico`: `estudiantes`, `empresas`, `estudiantes y empresas`.
 - `temas.estado`: `Disponible`, `En curso`.
 
 Reglas que aplica el sitio solo:
@@ -94,6 +97,16 @@ Reglas que aplica el sitio solo:
 - Las fechas van como `AAAA-MM-DD`.
 - Imágenes: se suben desde el administrador y quedan en `public/img/`. Sin foto, las personas muestran sus iniciales y los proyectos un recuadro. En los textos largos (reseña, texto de la línea, descripción del proyecto) también se pueden insertar imágenes desde el editor.
 - Hitos y convenios se mezclan por año en la línea de tiempo de "El grupo".
+
+## Cargar un aviso desde el generador de carteles
+
+El generador de avisos del GRSI arma el cartel y también los datos para el sitio:
+
+1. En el generador, completar el aviso y tocar **Copiar ficha para la web**.
+2. Crear un archivo en `contenido/avisos/` con el nombre que figura en `slug` y extensión `.md` (por ejemplo `gemelo-digital-de-una-bomba-centrifuga.md`) y pegar la ficha.
+3. El aviso queda en `#aviso-` seguido del nombre del archivo. Esa es la dirección para el código QR del cartel.
+
+También se puede cargar a mano desde `/admin/`, en **Avisos**.
 
 ## Editar con Decap CMS
 

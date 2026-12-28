@@ -66,6 +66,8 @@ module.exports = function () {
   const casos = carpeta("casos");
   const noticias = carpeta("noticias").sort((a, b) => iso(b.fecha).localeCompare(iso(a.fecha)));
   const convocatoriasTodas = carpeta("convocatorias").sort((a, b) => iso(a.cierre).localeCompare(iso(b.cierre)));
+  /* Avisos: los mismos campos que "Copiar ficha para la web" del generador de carteles */
+  const avisos = carpeta("avisos").sort((a, b) => iso(a.fecha).localeCompare(iso(b.fecha)));
   const hitos = carpeta("hitos");
   const convenios = carpeta("convenios");
 
@@ -133,6 +135,24 @@ module.exports = function () {
   for (const n of noticias) { n.fecha = iso(n.fecha); n.fechaTxt = dma(n.fecha); }
   for (const c of convocatoriasTodas) { c.cierre = iso(c.cierre); c.cierreTxt = dma(c.cierre); c.consultas = P[c.consultas]; }
   const convocatorias = convocatoriasTodas.filter((c) => c.cierre >= hoy);
+
+  /* ---------- avisos ---------- */
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const CONVOCATORIAS = ["pps", "pi", "beca", "convocatoria"];
+  for (const a of avisos) {
+    a.fecha = iso(a.fecha);
+    a.fechaTxt = dma(a.fecha);
+    a.fechaLarga = a.fecha ? +a.fecha.slice(8, 10) + " de " + MESES[+a.fecha.slice(5, 7) - 1] + " de " + a.fecha.slice(0, 4) : "";
+    a.formacion = !CONVOCATORIAS.includes(a.tipo);
+    a.evento = a.tipo === "charla"; // la fecha es la del encuentro, no la de cierre
+    a.publicos = a.formacion ? String(a.publico || "estudiantes").split(" y ") : ["estudiantes"];
+    for (const k of ["clave", "datos", "temario", "tareas", "perfil"]) a[k] = lista(a[k]);
+    a.vencido = a.fecha < hoy;
+    a.ruta = "/avisos/" + a.id + "/";
+  }
+  // Los vencidos salen de las listas pero conservan su página: los carteles impresos apuntan ahí
+  const abiertos = avisos.filter((a) => !a.vencido);
+  const cursos = abiertos.filter((a) => a.formacion);
 
   /* ---------- relaciones inversas ---------- */
   for (const p of personas) {
@@ -282,7 +302,7 @@ module.exports = function () {
 
   return {
     sitio, paginas, contacto, lineas, personas, equipo, direccion, dirigenPosgrado, proyectos, publicaciones, formados, temas,
-    convocatorias, materias, servicios, capacitaciones, equipamiento, casos, noticias, historia, numeros, filtros, jsonld, indice,
+    avisos, abiertos, cursos, convocatorias, materias, servicios, capacitaciones, equipamiento, casos, noticias, historia, numeros, filtros, jsonld, indice,
     hoy, hoyTxt: dma(hoy), actualizado, actualizadoTxt: dma(actualizado),
   };
 };
