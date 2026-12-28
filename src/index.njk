@@ -27,6 +27,7 @@ permalink: /index.html
 {% include "vistas/equipo.njk" %}
 {% for p in grsi.personas %}{% include "vistas/persona.njk" %}{% endfor %}
 {% include "vistas/estudiantes.njk" %}
+{% for a in grsi.avisos %}{% include "vistas/aviso.njk" %}{% endfor %}
 {% include "vistas/empresas.njk" %}
 {% include "vistas/grupo.njk" %}
 {% include "vistas/noticias.njk" %}

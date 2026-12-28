@@ -50,7 +50,7 @@ En el proyecto de Cloudflare (Workers & Pages → `grsi-web` → Settings → Bu
 | Deploy command | `npx wrangler deploy` |
 | Production branch | `main` |
 
-Cada `git push` vuelve a generar y publicar el sitio. Las convocatorias vencidas y la tabla "en números" se calculan al generar, así que conviene regenerar cada tanto aunque no haya cambios.
+Cada `git push` vuelve a generar y publicar el sitio. Los avisos vencidos y la tabla "en números" se calculan al generar, así que conviene regenerar cada tanto aunque no haya cambios.
 
 El campo `name` de `wrangler.jsonc` tiene que coincidir con el nombre del Worker en Cloudflare.
 
@@ -67,7 +67,6 @@ Cada carpeta de `contenido/` es una colección. Cada archivo `.md` es un element
 | `formados/` | `nombre`, `trabajo`, `nivel`, `anio`, `direccion` (persona), `hoy` | — |
 | `temas/` | `titulo`, `descripcion`, `tipo`, `dirige` (persona), `linea`, `alta` (fecha), `estado` | — |
 | `avisos/` | `tipo`, `publico`, `etiqueta`, `titulo`, `bajada`, `area` (ícono), `fecha_rotulo`, `fecha`, `clave` y `datos` (listas de `rotulo` y `valor`), `temario_titulo`, `temario`, `tareas_titulo`, `tareas`, `perfil_titulo`, `perfil`, `contacto`, `enlace`, `nota` | Descripción |
-| `convocatorias/` | `titulo`, `tipo`, `descripcion`, `cierre` (fecha), `consultas` (persona) | — |
 | `materias/` | `nombre`, `carrera`, `tipo`, `periodo`, `responsable` (persona) | — |
 | `servicios/` | `nombre`, `descripcion`, `linea` | — |
 | `capacitaciones/` | `nombre`, `descripcion`, `duracion`, `modalidad` | — |
@@ -92,8 +91,8 @@ Reglas que aplica el sitio solo:
 
 - Los campos que apuntan a otro elemento llevan el nombre de su archivo sin `.md` (por ejemplo `responsable: "p1"`).
 - En `publicaciones`, los autores se escriben por nombre; los que coinciden con un integrante quedan enlazados a su ficha.
-- Orden: noticias por fecha (más nueva primero), publicaciones y formados por año, convocatorias por cierre. El resto, por nombre de archivo; para forzar un orden se puede agregar un campo numérico `orden`.
-- Las convocatorias con fecha de cierre pasada no se publican.
+- Orden: noticias por fecha (más nueva primero), publicaciones y formados por año, avisos por fecha. El resto, por nombre de archivo; para forzar un orden se puede agregar un campo numérico `orden`.
+- Los avisos con fecha pasada salen de las listas. Su página queda con la leyenda de cerrado, porque los carteles impresos apuntan ahí.
 - Las fechas van como `AAAA-MM-DD`.
 - Imágenes: se suben desde el administrador y quedan en `public/img/`. Sin foto, las personas muestran sus iniciales y los proyectos un recuadro. En los textos largos (reseña, texto de la línea, descripción del proyecto) también se pueden insertar imágenes desde el editor.
 - Hitos y convenios se mezclan por año en la línea de tiempo de "El grupo".

@@ -42,3 +42,8 @@
 {% macro pasos(lista) %}<ol class="steps">
 {% for p in lista %}  <li><h3>{{ p.titulo }}</h3><p class="sub">{{ p.texto }}</p></li>
 {% endfor %}</ol>{% endmacro %}
+
+{% macro tarjetaAviso(a) %}<a class="card cc {{ 'c-for' if a.formacion else 'c-est' }} conv" href="#aviso-{{ a.id }}" data-cierre="{{ a.fecha }}"{% if a.evento %} data-ev{% endif %}><div class="chd chi">{{ a.area | icono("negativo" if a.formacion else "color") | safe }}<div><p class="eyebrow">{{ a.etiqueta }}</p><h3>{{ a.titulo }}</h3></div></div><div class="cbd"><p class="meta">{{ a.bajada }}</p>{% if a.formacion %}<div class="tags">{% for p in a.publicos %}<span class="pill">Para {{ p }}</span>{% endfor %}</div>{% endif %}<div class="foot"><span class="mono">{{ a.fecha_rotulo }}: <time datetime="{{ a.fecha }}">{{ a.fechaTxt }}</time><span class="falta"></span></span></div></div></a>{% endmacro %}
+
+{% macro tarjetasAvisos(lista, vacio) %}<div class="grid two cur">{% for a in lista %}{{ tarjetaAviso(a) }}{% endfor %}</div>
+<p class="empty"{% if lista.length %} hidden{% endif %}>{{ vacio }}</p>{% endmacro %}

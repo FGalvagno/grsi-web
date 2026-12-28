@@ -92,18 +92,21 @@
     $('#temaEmpty').hidden=n>0;
   })});
 
-  /* ---------- convocatorias: las vencidas se ocultan solas ---------- */
+  /* ---------- avisos: los vencidos se ocultan solos ---------- */
   var abiertas=0;
-  $$('#convList .conv').forEach(function(c){
+  $$('[data-cierre]').forEach(function(c){
     var p=c.getAttribute('data-cierre').split('-'), f=new Date(+p[0],p[1]-1,+p[2]);
     var dias=Math.round((f-HOY)/864e5);
     if(dias<0){c.hidden=true;return}
-    abiertas++;
+    if(c.closest('#convList'))abiertas++;
+    var ev=c.hasAttribute('data-ev');
     var s=$('.falta',c);
-    if(s)s.textContent=dias===0?' · cierra hoy':dias===1?' · cierra mañana':' · faltan '+dias+' días';
+    if(s)s.textContent=dias===0?(ev?' · es hoy':' · cierra hoy'):dias===1?(ev?' · es mañana':' · cierra mañana'):' · faltan '+dias+' días';
   });
   $$('[data-conv-count]').forEach(function(e){e.textContent=abiertas});
   $('#convEmpty').hidden=abiertas>0;
+  $$('.cur').forEach(function(g){g.nextElementSibling.hidden=$$('.conv',g).some(function(c){return !c.hidden})});
+  $$('[data-vence]').forEach(function(e){var p=e.getAttribute('data-vence').split('-');e.hidden=new Date(+p[0],p[1]-1,+p[2])>=HOY});
 
   /* ---------- clics delegados ---------- */
   d.addEventListener('click',function(e){

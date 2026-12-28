@@ -257,23 +257,6 @@ collections:
       - { name: nota, label: "Nota al pie", widget: string, required: false }
       - { name: body, label: "Descripción", widget: markdown, required: false }
 
-  - name: convocatorias
-    label: "Convocatorias"
-    label_singular: "convocatoria"
-    folder: contenido/convocatorias
-    extension: md
-    format: frontmatter
-    create: true
-    identifier_field: titulo
-    slug: "{{slug}}"
-    summary: "{{titulo}} · cierra {{cierre}}"
-    fields:
-      - { name: titulo, label: "Título", widget: string, required: true }
-      - { name: tipo, label: "Tipo", widget: string, required: true, hint: "Beca doctoral, Ayudantía, Práctica Supervisada…" }
-      - { name: descripcion, label: "Descripción", widget: text, required: true }
-      - { name: cierre, label: "Fecha de cierre", widget: datetime, required: true, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, hint: "Pasada esta fecha la convocatoria deja de mostrarse." }
-      - { name: consultas, label: "Consultas a", widget: relation, collection: equipo, search_fields: [nombre], display_fields: [nombre], value_field: "{{slug}}", required: false }
-
   - name: materias
     label: "Materias"
     label_singular: "materia"

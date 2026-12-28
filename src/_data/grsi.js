@@ -65,7 +65,6 @@ module.exports = function () {
   const equipamiento = carpeta("equipamiento");
   const casos = carpeta("casos");
   const noticias = carpeta("noticias").sort((a, b) => iso(b.fecha).localeCompare(iso(a.fecha)));
-  const convocatoriasTodas = carpeta("convocatorias").sort((a, b) => iso(a.cierre).localeCompare(iso(b.cierre)));
   /* Avisos: los mismos campos que "Copiar ficha para la web" del generador de carteles */
   const avisos = carpeta("avisos").sort((a, b) => iso(a.fecha).localeCompare(iso(b.fecha)));
   const hitos = carpeta("hitos");
@@ -133,8 +132,6 @@ module.exports = function () {
   for (const e of equipamiento) e.linea = L[e.linea];
   for (const c of casos) c.servicio = S[c.servicio];
   for (const n of noticias) { n.fecha = iso(n.fecha); n.fechaTxt = dma(n.fecha); }
-  for (const c of convocatoriasTodas) { c.cierre = iso(c.cierre); c.cierreTxt = dma(c.cierre); c.consultas = P[c.consultas]; }
-  const convocatorias = convocatoriasTodas.filter((c) => c.cierre >= hoy);
 
   /* ---------- avisos ---------- */
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -152,6 +149,7 @@ module.exports = function () {
   }
   // Los vencidos salen de las listas pero conservan su página: los carteles impresos apuntan ahí
   const abiertos = avisos.filter((a) => !a.vencido);
+  const convocatorias = abiertos.filter((a) => !a.formacion);
   const cursos = abiertos.filter((a) => a.formacion);
 
   /* ---------- relaciones inversas ---------- */
@@ -239,6 +237,13 @@ module.exports = function () {
   });
   const ldFaq = (qs) => ({ "@type": "FAQPage", mainEntity: lista(qs).map((q) => ({ "@type": "Question", name: q.pregunta, acceptedAnswer: { "@type": "Answer", text: q.respuesta } })) });
   const CTX = { "@context": "https://schema.org" };
+  const ldAviso = (a) => {
+    const lugar = { "@type": "Place", address: sitio.localidad + ", " + sitio.pais };
+    if (!a.formacion) return { "@type": "JobPosting", title: a.titulo + " · " + a.etiqueta, description: a.texto || a.bajada, validThrough: a.fecha, hiringOrganization: ORG, jobLocation: lugar };
+    if (a.evento) return { "@type": "EducationEvent", name: a.titulo, description: a.texto || a.bajada, startDate: a.fecha, organizer: ORG, location: lugar };
+    return { "@type": "Course", name: a.titulo, description: a.texto || a.bajada, provider: ORG };
+  };
+  for (const a of avisos) a.jsonld = { ...CTX, ...ldAviso(a) };
 
   for (const p of personas) p.jsonld = { ...CTX, ...ldPersona(p) };
   for (const l of lineas) l.jsonld = {
@@ -251,7 +256,7 @@ module.exports = function () {
     investigacion: { ...CTX, "@type": "CollectionPage", name: "Investigación", url: U + "investigacion/", isPartOf: ORG, hasPart: [...proyectos.map(ldProyecto), ...publicaciones.map(ldPub)] },
     equipo: { ...CTX, "@type": "CollectionPage", name: "Equipo", url: U + "equipo/", about: ORG, hasPart: personas.map((p) => ({ ...idPersona(p), name: p.nombre, jobTitle: p.rol })) },
     estudiantes: { ...CTX, "@graph": [
-      ...convocatorias.map((c) => ({ "@type": "JobPosting", title: c.titulo + " · " + c.tipo, description: c.descripcion, validThrough: c.cierre, hiringOrganization: ORG, jobLocation: { "@type": "Place", address: sitio.localidad + ", " + sitio.pais } })),
+      ...convocatorias.map(ldAviso),
       ldFaq(paginas.estudiantes.preguntas)] },
     empresas: { ...CTX, "@graph": [
       { "@type": "OfferCatalog", name: "Servicios del " + sitio.sigla, url: U + "empresas/", itemListElement: servicios.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.nombre, description: s.descripcion, provider: ORG } })) },
@@ -278,7 +283,7 @@ module.exports = function () {
   publicaciones.forEach((b) => add(b.titulo, ["Publicación", b.tipo, b.anio, b.autoresTxt].join(" · "), "#publicaciones", [b.medio, b.doi].filter(Boolean).join(" ")));
   formados.forEach((f) => add(f.nombre, ["Se formó en el grupo", f.nivel, f.anio, f.trabajo].join(" · "), "#formados", (f.hoy || "") + " tesis ex integrante"));
   temas.forEach((t) => add(t.titulo, "Tema para " + t.tipo + " · " + String(t.estado || "").toLowerCase() + (t.dirige ? " · dirige " + t.dirige.nombre : ""), "#temas", "pi ps trabajo final tesis"));
-  convocatorias.forEach((c) => add(c.titulo, "Convocatoria abierta · " + c.tipo + " · cierra el " + c.cierreTxt, "#convocatorias", "beca pasantia"));
+  abiertos.forEach((a) => add(a.titulo, [a.formacion ? "Curso o charla" : "Convocatoria", a.etiqueta, String(a.fecha_rotulo || "").toLowerCase() + " " + a.fechaTxt].join(" · "), "#aviso-" + a.id, [a.bajada, ...a.temario, ...a.tareas, { pps: "ps pps", pi: "pi" }[a.tipo]].filter(Boolean).join(" ")));
   materias.forEach((m) => add(m.nombre, ["Materia", m.carrera, m.responsable && m.responsable.nombre].filter(Boolean).join(" · "), "#materias", "catedra docencia"));
   servicios.forEach((s) => add(s.nombre, "Servicio para empresas y organismos", "#servicios", "asesoramiento desarrollo ensayo"));
   capacitaciones.forEach((c) => add(c.nombre, "Capacitación para la industria · " + c.duracion, "#capacitaciones", "curso seminario"));
