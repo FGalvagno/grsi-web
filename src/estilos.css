@@ -370,3 +370,9 @@ a.row:hover{background:#fff}
 /* firma institucional en el pie */
 .firma{display:block;width:min(640px,100%);height:auto;margin-bottom:30px;padding-bottom:0}
 footer.site>.wrap+.wrap{border-top:0}
+
+/* historia en dos columnas */
+.timeline{display:block;border-left:0;margin-left:0;column-gap:48px}
+.timeline .ev{break-inside:avoid;border-left:2px solid var(--line);margin-left:6px}
+.timeline .ev::before{border-color:var(--bronze)}
+@media (min-width:760px){.timeline{columns:2}}
