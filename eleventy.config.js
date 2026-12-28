@@ -3,7 +3,7 @@ const iconos = require("./src/_data/iconos.json");
 
 module.exports = function (eleventyConfig) {
   // Archivos que se copian tal cual al sitio publicado
-  eleventyConfig.addPassthroughCopy({ "src/estilos.css": "estilos.css", "src/sitio.js": "sitio.js", "src/admin": "admin", "public": "/" });
+  eleventyConfig.addPassthroughCopy({ "src/estilos.css": "estilos.css", "src/sitio.js": "sitio.js", "src/red.js": "red.js", "src/admin": "admin", "public": "/" });
 
   // Al editar el contenido con `npm run dev`, el sitio se vuelve a generar
   eleventyConfig.addWatchTarget("./contenido/");

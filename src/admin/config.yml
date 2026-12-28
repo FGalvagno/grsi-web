@@ -344,6 +344,7 @@ collections:
           - { name: pais, label: "País", widget: string, required: true }
           - { name: pais_codigo, label: "Código de país", widget: string, required: true, hint: "Dos letras: AR" }
           - { name: pie_nota, label: "Nota al pie", widget: string, required: false }
+          - { name: nodos_portada, label: "Nombres en la red de la portada", widget: list, required: false, summary: "{{fields.nombre}}", hint: "El primero queda siempre a la vista; los demás van rotando.", field: { name: nombre, label: "Nombre", widget: string } }
 
   - name: paginas
     label: "Textos de las secciones"

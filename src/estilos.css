@@ -385,3 +385,14 @@ footer.site>.wrap+.wrap{border-top:0}
 @keyframes flujo{to{stroke-dashoffset:-19}}
 @media (prefers-reduced-motion:reduce){.lazo .flu{animation:none}}
 .lazo figcaption{font-size:.9rem;color:var(--muted)}
+
+/* portada: red de nodos viva */
+.hero{grid-template-columns:minmax(0,1fr);padding-block:84px 88px}
+.hero-t{max-width:600px}
+.js .hero::before{background:#1d4036}
+#red{position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:100%;margin-left:-50vw;-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/.1) 0,rgb(0 0 0/.16) 38%,#000 62%);mask-image:linear-gradient(90deg,rgb(0 0 0/.1) 0,rgb(0 0 0/.16) 38%,#000 62%)}
+.pausa{position:absolute;right:0;bottom:16px;width:40px;height:40px;border-radius:50%;border:1px solid #4d8070;background:#1d4036;cursor:pointer;display:grid;place-items:center}
+.pausa::before{content:"";width:10px;height:12px;border:solid #efe4d8;border-width:0 3.5px}
+.pausa.off::before{width:0;height:0;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #efe4d8;margin-left:3px}
+.pausa:hover{border-color:#efe4d8}
+@media (max-width:899px){.hero{padding-block:52px 180px}#red{-webkit-mask-image:linear-gradient(0deg,#000 165px,rgb(0 0 0/.16) 215px);mask-image:linear-gradient(0deg,#000 165px,rgb(0 0 0/.16) 215px)}.pausa{bottom:10px}}

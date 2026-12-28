@@ -18,6 +18,7 @@ El sitio se genera con [Eleventy](https://www.11ty.dev/): el **contenido** está
 | `src/_data/grsi.js` | Lee `contenido/` y arma relaciones, números, buscador y datos estructurados. |
 | `src/_data/iconos.json` | Íconos de áreas del kit de marca GRSI, en color y en negativo. |
 | `src/estilos.css`, `src/sitio.js` | Estilos y comportamiento (menú, buscador, filtros). |
+| `src/red.js` | Red de nodos animada de la portada. Los nombres se cargan en `nodos_portada`, dentro de `contenido/sitio.yml`. |
 | `src/admin/` | Administrador de contenido (Decap CMS). |
 | `functions/api/` | Inicio de sesión del administrador con GitHub. |
 | `worker/index.js`, `wrangler.jsonc` | Worker de Cloudflare que publica el sitio y expone el inicio de sesión. |
