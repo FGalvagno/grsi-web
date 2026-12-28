@@ -304,7 +304,7 @@ img.thumb{width:100%;object-fit:cover;display:block}
 .prose img,.pd p img{height:auto;border-radius:var(--r)}
 
 /* logo del grupo en la cabecera */
-.brand .logo{height:30px;width:auto;display:block;flex:none}
+.brand .logo{height:36px;width:auto;display:block;flex:none;color:var(--band)}
 
 /* ===== identidad GRSI y relieve ===== */
 :root{
@@ -319,3 +319,9 @@ h1{font-size:clamp(1.75rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.01em}
 h2{font-size:1.4rem}
 h3{font-size:1.05rem;font-weight:700}
 button,input,select,textarea{font-family:inherit}
+
+/* franja institucional 80/20 y logotipo */
+header.site{padding-top:5px;background:linear-gradient(90deg,var(--band) 80%,var(--bronze) 80%) top/100% 5px no-repeat,var(--surface);box-shadow:0 6px 18px -14px rgb(29 64 54/.55)}
+.brand .full{border-left:2px solid var(--bronze);padding-left:12px;font-size:.75rem;line-height:1.35}
+nav.main a{font-size:.88rem;padding-inline:10px}
+footer.site{padding-block:44px;border-top:5px solid var(--bronze)}
