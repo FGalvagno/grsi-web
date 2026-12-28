@@ -6,7 +6,9 @@
 <nav class="jump" aria-label="En esta página"><span class="eyebrow">En esta página</span><a class="chip" href="#servicios">Servicios y capacitaciones</a><a class="chip" href="#laboratorio">Laboratorio</a><a class="chip" href="#casos">Casos realizados</a><a class="chip" href="#contratar">Cómo contratar</a></nav>
 <section class="block" id="servicios"><header class="bh"><h2>Servicios y capacitaciones</h2></header>
 <div class="grid two">{% for v in grsi.servicios %}<article class="card cc c-emp"><div class="chd"><h3>{{ v.nombre }}</h3></div><div class="cbd"><p class="meta">{{ v.descripcion }}</p><div class="foot">{% if v.linea %}<span class="meta">Línea: {{ m.linea(v.linea) }}</span>{% endif %}<a href="#contacto" data-motivo="Empresa u organismo">Consultar</a></div></div></article>{% endfor %}</div>
-{% if grsi.capacitaciones.length %}<h3 id="capacitaciones">Capacitaciones para la industria</h3>
+<h3>Cursos y charlas abiertos a empresas</h3>
+{% set cursosEmp = [] %}{% for a in grsi.cursos %}{% if "empresas" in a.publicos %}{% set _ = cursosEmp.push(a) %}{% endif %}{% endfor %}{{ m.tarjetasAvisos(cursosEmp, "No hay cursos con inscripción abierta en este momento.") }}
+{% if grsi.capacitaciones.length %}<h3 id="capacitaciones">Capacitaciones a medida</h3>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Capacitación</th><th scope="col">Para quién y qué se aprende</th><th scope="col">Duración</th><th scope="col">Modalidad</th></tr></thead><tbody>{% for c in grsi.capacitaciones %}<tr><th scope="row">{{ c.nombre }}</th><td>{{ c.descripcion }}</td><td>{{ c.duracion }}</td><td>{{ c.modalidad }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
 </section>
 <section class="block" id="laboratorio"><header class="bh"><h2>Laboratorio y equipamiento</h2></header><div class="tbl-wrap"><table><thead><tr><th scope="col">Equipo</th><th scope="col">Para qué sirve</th><th scope="col">Proveedor</th><th scope="col">Línea</th></tr></thead><tbody>{% for e in grsi.equipamiento %}<tr><th scope="row">{{ e.nombre }}</th><td>{{ e.descripcion }}</td><td>{{ e.proveedor }}</td><td>{{ m.linea(e.linea) }}</td></tr>{% endfor %}</tbody></table></div></section>

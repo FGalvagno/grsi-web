@@ -24,6 +24,7 @@
   </div>
   <p class="sub">¿Sos docente de un colegio secundario? <a href="#colegios">Visitas al laboratorio y charlas</a>.</p>
 </section>
+<section class="block"><header class="bh"><h2>Avisos abiertos</h2><a href="#estudiantes">Todos los avisos</a></header>{{ m.tarjetasAvisos(grsi.abiertos.slice(0, 3), "No hay avisos abiertos en este momento.") }}</section>
 <section class="block"><header class="bh"><h2>Líneas de investigación</h2><a href="#investigacion">Proyectos y publicaciones</a></header><div class="list">{% for l in grsi.lineas %}<a class="row" href="#linea-{{ l.id }}"><div class="when">{{ (l.icono | icono("color") | safe) if l.icono else l.sigla }}</div><div><h3>{{ l.nombre }}</h3><p class="sub">{{ l.resumen }}</p></div><div class="sub sm">{{ l.responsable.nombre if l.responsable }}</div></a>{% endfor %}</div></section>
 <section class="block"><header class="bh"><h2>El grupo en números</h2><a href="#grupo">Quiénes somos, historia y convenios</a></header>{{ m.numeros(grsi.numeros) }}</section>
 <section class="block"><header class="bh"><h2>Últimas noticias</h2><a href="#noticias">Todas las noticias</a></header><div class="list">{% for n in grsi.noticias.slice(0, 3) %}{{ m.filaNoticia(n) }}{% endfor %}</div></section>
