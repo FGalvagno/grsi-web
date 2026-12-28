@@ -1,8 +1,9 @@
 <footer class="site">
+  <div class="wrap">{% include "firma.njk" %}</div>
   <div class="wrap cols">
     <div>
-      <h4>{{ s.sigla }}</h4>
-      <p>{{ s.nombre }}<br>{{ s.departamento }} · {{ s.facultad_sigla }} · {{ s.universidad_sigla }}</p>
+      <h4>{{ s.nombre }}</h4>
+      <p>{{ s.departamento }} · {{ s.facultad_sigla }} · {{ s.universidad_sigla }}</p>
       <p style="margin-top:8px">{{ s.calle }}<br>{{ s.codigo_postal }} {{ s.localidad }}, {{ s.pais }}</p>
     </div>
     <div>

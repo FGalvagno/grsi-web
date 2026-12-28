@@ -366,3 +366,7 @@ a.row:hover{background:#fff}
 .chi{display:flex;align-items:center;gap:14px}
 .chi>div{display:grid;gap:4px}
 .page-head>.aico{width:76px;height:76px}
+
+/* firma institucional en el pie */
+.firma{display:block;width:min(640px,100%);height:auto;margin-bottom:30px;padding-bottom:0}
+footer.site>.wrap+.wrap{border-top:0}

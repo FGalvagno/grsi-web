@@ -22,6 +22,7 @@ El sitio se genera con [Eleventy](https://www.11ty.dev/): el **contenido** está
 | `functions/api/` | Inicio de sesión del administrador con GitHub. |
 | `worker/index.js`, `wrangler.jsonc` | Worker de Cloudflare que publica el sitio y expone el inicio de sesión. |
 | `src/_includes/logo.njk` | Logo GRSI de la cabecera (SVG). |
+| `src/_includes/firma.njk` | Firma institucional UNC · FCEFyN \| GRSI del pie, en negativo (SVG del kit de marca). |
 | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Ícono de la pestaña: la G del logo. |
 | `public/` | Archivos que se publican tal cual: `_headers` de Cloudflare e imágenes en `public/img/`. |
 | `_site/` | Sitio generado. No se sube al repositorio. |
