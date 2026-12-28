@@ -79,6 +79,19 @@ collections:
     fields:
       - { name: nombre, label: "Nombre", widget: string, required: true }
       - { name: sigla, label: "Sigla", widget: string, required: true, hint: "Etiqueta corta: L1, L2…" }
+      - name: icono
+        label: "Ícono"
+        widget: select
+        required: false
+        hint: "Ícono de área del kit de marca."
+        options:
+          - { label: "Robótica (brazo)", value: robot-industrial }
+          - { label: "Automatización (engranaje)", value: engranaje-automatizacion }
+          - { label: "Sensores", value: sensor }
+          - { label: "Señales biomédicas (ECG)", value: senal-biomedica-ecg }
+          - { label: "Biomédica (ADN)", value: adn }
+          - { label: "Sistemas integrados (red de nodos)", value: sistemas-integrados }
+          - { label: "Gemelos digitales", value: gemelo-digital }
       - { name: resumen, label: "Resumen", widget: text, required: true, hint: "Dos o tres oraciones sin jerga." }
       - { name: responsable, label: "Responsable", widget: relation, collection: equipo, search_fields: [nombre], display_fields: [nombre], value_field: "{{slug}}", required: false }
       - { name: palabras_clave, label: "Palabras clave", widget: list, required: false, summary: "{{fields.valor}}", field: { name: valor, label: "Palabra clave", widget: string } }

@@ -359,3 +359,10 @@ a.row:hover{background:#fff}
 @media (max-width:1159px){.hero-f{padding:10px}}
 @media (max-width:639px){.hero{padding-block:40px 44px}.hero::before,.page-head::before{background:linear-gradient(90deg,#1d4036 20%,rgb(29 64 54/.55)),var(--red) right center/1000px auto no-repeat,#1d4036}.page-head{padding-block:32px 30px}.brand .logo{height:30px}}
 @media (prefers-reduced-motion:reduce){.card,.profile,a.row{transition:none}a.card:hover,.profile:hover,.cc:hover{transform:none}}
+
+/* íconos de áreas */
+.aico{display:block;width:52px;height:52px;flex:none}
+.row .when .aico{width:56px;height:56px}
+.chi{display:flex;align-items:center;gap:14px}
+.chi>div{display:grid;gap:4px}
+.page-head>.aico{width:76px;height:76px}

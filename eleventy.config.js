@@ -1,4 +1,6 @@
 /* Configuración de Eleventy: plantillas en /src, contenido en /contenido, sitio generado en /_site */
+const iconos = require("./src/_data/iconos.json");
+
 module.exports = function (eleventyConfig) {
   // Archivos que se copian tal cual al sitio publicado
   eleventyConfig.addPassthroughCopy({ "src/estilos.css": "estilos.css", "src/sitio.js": "sitio.js", "src/admin": "admin", "public": "/" });
@@ -14,6 +16,15 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("recortar", (s, n) => {
     s = String(s || "");
     return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…";
+  });
+
+  // Ícono de área del kit de marca: {{ "adn" | icono("negativo") | safe }}. Versiones: color (fondo claro) y negativo (fondo verde)
+  let n = 0;
+  eleventyConfig.addFilter("icono", (clave, version) => {
+    const dibujo = iconos[clave] && iconos[clave][version || "color"];
+    if (!dibujo) return "";
+    n++; // los identificadores internos del dibujo no se pueden repetir en la página
+    return '<svg class="aico" viewBox="0 0 96 96" aria-hidden="true">' + dibujo.replace(/(\bid="|url\(#)([\w-]+)/g, (m, a, b) => a + b + "n" + n) + "</svg>";
   });
 
   return {

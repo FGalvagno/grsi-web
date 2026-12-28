@@ -16,6 +16,7 @@ El sitio se genera con [Eleventy](https://www.11ty.dev/): el **contenido** está
 | `src/index.njk` | Plantilla principal. Incluye las vistas de `src/_includes/vistas/`. |
 | `src/_includes/` | Vistas, cabecera, pie y piezas repetidas (`macros.njk`). |
 | `src/_data/grsi.js` | Lee `contenido/` y arma relaciones, números, buscador y datos estructurados. |
+| `src/_data/iconos.json` | Íconos de áreas del kit de marca GRSI, en color y en negativo. |
 | `src/estilos.css`, `src/sitio.js` | Estilos y comportamiento (menú, buscador, filtros). |
 | `src/admin/` | Administrador de contenido (Decap CMS). |
 | `functions/api/` | Inicio de sesión del administrador con GitHub. |
@@ -58,7 +59,7 @@ Cada carpeta de `contenido/` es una colección. Cada archivo `.md` es un element
 | Carpeta | Campos | Texto |
 | --- | --- | --- |
 | `equipo/` | `nombre`, `titulo`, `rol`, `categoria`, `lineas` (lista de líneas), `correo`, `orcid`, `foto` | Reseña |
-| `lineas/` | `nombre`, `sigla`, `resumen`, `responsable` (persona), `palabras_clave` (lista), `revisado` (fecha) | Texto ampliado |
+| `lineas/` | `nombre`, `sigla`, `icono`, `resumen`, `responsable` (persona), `palabras_clave` (lista), `revisado` (fecha) | Texto ampliado |
 | `proyectos/` | `nombre`, `resumen`, `estado`, `tipo`, `inicio`, `fin` (años), `financiador`, `codigo`, `director` (persona), `integrantes` (personas), `lineas`, `socios` (lista), `imagen`, `imagen_alt` | Descripción ampliada |
 | `publicaciones/` | `titulo`, `autores` (lista de nombres), `anio`, `tipo`, `medio`, `doi`, `lineas`, `proyecto` | — |
 | `formados/` | `nombre`, `trabajo`, `nivel`, `anio`, `direccion` (persona), `hoy` | — |
@@ -79,6 +80,7 @@ Valores con opciones fijas:
 - `proyectos.estado`: `En curso`, `Finalizado`.
 - `publicaciones.tipo`: `Artículo en revista`, `Trabajo en congreso`, `Capítulo de libro`, `Informe técnico`, `Libro`, `Tesis`.
 - `temas.tipo`: `Proyecto Integrador`, `Práctica Supervisada`, `Maestría`, `Doctorado`.
+- `lineas.icono`: `robot-industrial`, `engranaje-automatizacion`, `sensor`, `senal-biomedica-ecg`, `adn`, `sistemas-integrados`, `gemelo-digital`.
 - `temas.estado`: `Disponible`, `En curso`.
 
 Reglas que aplica el sitio solo:
