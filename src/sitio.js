@@ -108,6 +108,26 @@
   $$('.cur').forEach(function(g){g.nextElementSibling.hidden=$$('.conv',g).some(function(c){return !c.hidden})});
   $$('[data-vence]').forEach(function(e){var p=e.getAttribute('data-vence').split('-');e.hidden=new Date(+p[0],p[1]-1,+p[2])>=HOY});
 
+  /* ---------- listas largas: se ven las primeras y "Ver más" abre el resto (sin JavaScript se ven todas) ---------- */
+  $$('[data-max]').forEach(function(g){
+    var max=+g.getAttribute('data-max'), filas=Array.prototype.slice.call(g.children), resto=filas.slice(max);
+    if(!resto.length)return;
+    var b=d.createElement('button'), abierto=false;
+    b.type='button';b.className='btn small vermas';
+    function pintar(){
+      resto.forEach(function(f){f.hidden=!abierto});
+      b.textContent=abierto?'Ver menos':'Ver más ('+resto.length+')';
+      b.setAttribute('aria-expanded',abierto);
+    }
+    b.addEventListener('click',function(){
+      abierto=!abierto;pintar();
+      if(!abierto)g.closest('.block').scrollIntoView();
+    });
+    g.abrir=function(){if(!abierto){abierto=true;pintar()}};
+    pintar();
+    (g.closest('.tbl-wrap')||g).insertAdjacentElement('afterend',b);
+  });
+
   /* ---------- clics delegados ---------- */
   d.addEventListener('click',function(e){
     var t=e.target;
@@ -116,7 +136,10 @@
     if((el=t.closest('[data-skip]'))){e.preventDefault();var m=$('#contenido');m.focus({preventScroll:true});m.scrollIntoView();return}
     if((el=t.closest('[data-open-search]'))){openSearch();return}
     if((el=t.closest('[data-q]'))){q.value=el.getAttribute('data-q');renderResults();q.focus();return}
-    if((el=t.closest('a.res'))){if(el.getAttribute('href')===location.hash){e.preventDefault();show()}return}
+    if((el=t.closest('a.res'))){
+      /* lo que se encontró con el buscador puede estar entre las filas ocultas */
+      var dest=d.getElementById(el.getAttribute('href').slice(1));if(dest&&!dest.classList.contains('view'))$$('[data-max]',dest).forEach(function(g){if(g.abrir)g.abrir()});
+      if(el.getAttribute('href')===location.hash){e.preventDefault();show()}return}
     if((el=t.closest('[data-copy]'))){copyText(el.getAttribute('data-copy'),$('code',el.parentElement));return}
     if((el=t.closest('[data-copy-prev]'))){var pre=el.previousElementSibling;copyText(pre.textContent,pre);return}
     if((el=t.closest('[data-motivo]'))){$('#cTipo').value=el.getAttribute('data-motivo');return}

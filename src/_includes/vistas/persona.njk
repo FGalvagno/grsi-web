@@ -14,9 +14,9 @@
 </div>
 <div class="prose" style="margin-block:24px">{{ p.html | safe }}</div>
 {{ m.maq(p.ruta, p.nombreCompleto + " · " + p.rol + " · " + s.sigla, p.texto, "Person con cargo, correo, ORCID (sameAs) y pertenencia al grupo", p.jsonld) }}
-{% if p.proyectos.length %}<section class="block"><header class="bh"><h2>Proyectos</h2></header><div class="grid two">{% for x in p.proyectos %}{{ m.tarjetaProyecto(x) }}{% endfor %}</div></section>{% endif %}
-{% if p.publicaciones.length %}<section class="block"><header class="bh"><h2>Publicaciones</h2></header><div class="list">{% for b in p.publicaciones %}{{ m.filaPublicacion(b) }}{% endfor %}</div></section>{% endif %}
-{% if p.temas.length %}<section class="block"><header class="bh"><h2>Temas que ofrece para estudiantes</h2></header><div class="list">{% for t in p.temas %}{{ m.filaTema(t) }}{% endfor %}</div></section>{% endif %}
+{% if p.proyectos.length %}<section class="block"><header class="bh"><h2>Proyectos</h2></header><div class="grid two" data-max="4">{% for x in p.proyectos %}{{ m.tarjetaProyecto(x) }}{% endfor %}</div></section>{% endif %}
+{% if p.publicaciones.length %}<section class="block"><header class="bh"><h2>Publicaciones</h2></header><div class="list" data-max="5">{% for b in p.publicaciones %}{{ m.filaPublicacion(b) }}{% endfor %}</div></section>{% endif %}
+{% if p.temas.length %}<section class="block"><header class="bh"><h2>Temas que ofrece para estudiantes</h2></header><div class="list" data-max="5">{% for t in p.temas %}{{ m.filaTema(t) }}{% endfor %}</div></section>{% endif %}
 {% if p.formados.length %}<section class="block"><header class="bh"><h2>Tesis y trabajos finales que dirigió</h2></header>{{ m.tablaFormados(p.formados) }}</section>{% endif %}
-{% if p.materias.length %}<section class="block"><header class="bh"><h2>Materias</h2></header><div class="tbl-wrap"><table><thead><tr><th scope="col">Materia</th><th scope="col">Carrera</th><th scope="col">Tipo</th><th scope="col">Período</th></tr></thead><tbody>{% for a in p.materias %}<tr><th scope="row">{{ a.nombre }}</th><td>{{ a.carrera }}</td><td>{{ a.tipo }}</td><td>{{ a.periodo }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% if p.materias.length %}<section class="block"><header class="bh"><h2>Materias</h2></header><div class="tbl-wrap"><table><thead><tr><th scope="col">Materia</th><th scope="col">Carrera</th><th scope="col">Tipo</th><th scope="col">Período</th></tr></thead><tbody data-max="5">{% for a in p.materias %}<tr><th scope="row">{{ a.nombre }}</th><td>{{ a.carrera }}</td><td>{{ a.tipo }}</td><td>{{ a.periodo }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
 </article>

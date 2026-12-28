@@ -93,6 +93,7 @@ Reglas que aplica el sitio solo:
 - En `publicaciones`, los autores se escriben por nombre; los que coinciden con un integrante quedan enlazados a su ficha.
 - Orden: noticias por fecha (más nueva primero), publicaciones y formados por año, avisos por fecha. El resto, por nombre de archivo; para forzar un orden se puede agregar un campo numérico `orden`.
 - Los avisos con fecha pasada salen de las listas. Su página queda con la leyenda de cerrado, porque los carteles impresos apuntan ahí.
+- Las listas largas muestran las primeras y un botón "Ver más": 5 en las fichas del equipo y en las líneas (4 si son proyectos) y 10 en "Se formaron en el grupo". El número está en `data-max`, en las plantillas.
 - Las fechas van como `AAAA-MM-DD`.
 - Imágenes: se suben desde el administrador y quedan en `public/img/`. Sin foto, las personas muestran sus iniciales y los proyectos un recuadro. En los textos largos (reseña, texto de la línea, descripción del proyecto) también se pueden insertar imágenes desde el editor.
 - Hitos y convenios se mezclan por año en la línea de tiempo de "El grupo".

@@ -24,7 +24,8 @@
 
 {% macro filaNoticia(n) %}<article class="row"><div class="when"><time datetime="{{ n.fecha }}">{{ n.fechaTxt }}</time></div><div><h3>{{ n.titulo }}</h3><p class="sub">{{ n.resumen }}</p>{% if n.imagen %}<img class="nimg" src="{{ n.imagen }}" alt="{{ n.imagen_alt }}" loading="lazy">{% endif %}</div><div><span class="pill ">{{ n.tipo }}</span></div></article>{% endmacro %}
 
-{% macro tablaFormados(lista) %}<div class="tbl-wrap"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Trabajo</th><th scope="col">Nivel</th><th scope="col">Año</th><th scope="col">Dirección</th><th scope="col">Hoy</th></tr></thead><tbody>{% for f in lista %}<tr><th scope="row">{{ f.nombre }}</th><td>{{ f.trabajo }}</td><td>{{ f.nivel }}</td><td class="num">{{ f.anio }}</td><td>{{ persona(f.direccion) }}</td><td>{{ f.hoy }}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{# max: cuántas filas se ven antes de "Ver más" #}
+{% macro tablaFormados(lista, max) %}<div class="tbl-wrap"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Trabajo</th><th scope="col">Nivel</th><th scope="col">Año</th><th scope="col">Dirección</th><th scope="col">Hoy</th></tr></thead><tbody data-max="{{ max or 5 }}">{% for f in lista %}<tr><th scope="row">{{ f.nombre }}</th><td>{{ f.trabajo }}</td><td>{{ f.nivel }}</td><td class="num">{{ f.anio }}</td><td>{{ persona(f.direccion) }}</td><td>{{ f.hoy }}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
 
 {% macro numeros(n) %}<div class="stats">
   <a href="#investigacion"><b>{{ n.lineas }}</b><span>líneas de investigación</span></a>
