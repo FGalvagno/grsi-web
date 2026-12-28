@@ -376,3 +376,12 @@ footer.site>.wrap+.wrap{border-top:0}
 .timeline .ev{break-inside:avoid;border-left:2px solid var(--line);margin-left:6px}
 .timeline .ev::before{border-color:var(--bronze)}
 @media (min-width:760px){.timeline{columns:2}}
+
+/* lazo de control con flujo en las flechas, en El grupo */
+.mis2{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));align-items:center;margin-top:8px}
+.mis2>div{display:grid;gap:12px;min-width:0}
+.lazo{margin:0;background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:8px 18px 18px;min-width:0}
+.lazo .flu{fill:none;stroke:var(--bronze);stroke-width:4;stroke-linecap:round;stroke-dasharray:7 12;animation:flujo .9s linear infinite}
+@keyframes flujo{to{stroke-dashoffset:-19}}
+@media (prefers-reduced-motion:reduce){.lazo .flu{animation:none}}
+.lazo figcaption{font-size:.9rem;color:var(--muted)}

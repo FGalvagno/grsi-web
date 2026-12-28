@@ -20,8 +20,9 @@
   <div><h3>Misión</h3><p>{{ pg.mision }}</p></div>
   <div><h3>Visión</h3><p>{{ pg.vision }}</p></div>
 </div>
-<h3>Objetivos</h3>
-<ol class="plain">{% for o in pg.objetivos %}<li>{{ o }}</li>{% endfor %}</ol>
+<div class="mis2"><div><h3>Objetivos</h3>
+<ol class="plain">{% for o in pg.objetivos %}<li>{{ o }}</li>{% endfor %}</ol></div>
+<figure class="lazo">{% include "lazo.njk" %}<figcaption>Cómo trabajamos: la vinculación y la formación nos devuelven lo que hay que corregir.</figcaption></figure></div>
 <p class="nota"><b>Nota de diseño.</b> Un solo bloque corto. La portada no lo repite: sus dos líneas de presentación ya dicen la misión en lenguaje simple.</p>
 </section>
 <section class="block" id="numeros"><header class="bh"><h2>El {{ s.sigla }} en números</h2><span class="rev">Calculado al <time datetime="{{ grsi.hoy }}">{{ grsi.hoyTxt }}</time></span></header>
