@@ -16,7 +16,7 @@
 <div class="filters js-only" role="group" aria-label="Filtrar temas por tipo de trabajo"><button class="chip" type="button" data-tema-f="" aria-pressed="true">Todos</button>{% for t in ["Proyecto Integrador", "Práctica Supervisada", "Maestría", "Doctorado"] %}<button class="chip" type="button" data-tema-f="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}</div>
 <div class="list" id="temaList">{% for t in grsi.temas %}{{ m.filaTema(t) }}{% endfor %}</div>
 <p class="empty" id="temaEmpty" hidden>No hay temas publicados de ese tipo. Podés proponer uno escribiéndole a quien dirige la línea que te interesa.</p>
-<p class="prose" id="posgrado"><b>Posgrado.</b> Para maestría y doctorado pueden dirigirte {% for p in grsi.dirigenPosgrado %}{{ m.persona(p) }}{% if not loop.last %}, {% endif %}{% endfor %}. Las tesis ya dirigidas están en <a href="#formados">Equipo</a>.</p>
+<div class="prose" id="posgrado"><p><b>Posgrado.</b> Para maestría y doctorado pueden dirigirte {% for p in grsi.dirigenPosgrado %}{{ m.persona(p) }}{% if not loop.last %}, {% endif %}{% endfor %}. Las tesis ya dirigidas están en <a href="#formados">Equipo</a>.</p></div>
 </section>
 <section class="block" id="postular"><header class="bh"><h2>Cómo sumarte</h2></header>
 {{ m.pasos(pg.pasos) }}
